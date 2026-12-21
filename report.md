@@ -4,8 +4,9 @@
 A single HTML page with one stylesheet: easy to run, read and change. Reporting steps are numbered because they happen in order.
 
 ## 2. 200 and 404 requests
-[Insert your 200 screenshot]
-[Insert your 404 screenshot]
+![200 request](200.png)
+
+![404 request](404.png)
 
 A 404 means the server received the request and replied that this one file does not exist. A server that is down could not reply at all. The page itself still loads with 200.
 
@@ -24,8 +25,8 @@ Spare: D205 (Router, Store).
 ## 4. Test cases
 | Input | Predicted | Actual |
 |---|---|---|
-| 2 files (500, 1500 MB), 10 GB, 100 Mbps, 1 copy | 2000 MB, 160 s, fits | [fill after running] |
-| File size -5 | Rejected, asks again | [fill after running] |
+| 2 files (500, 1500 MB), 10 GB, 100 Mbps, 1 copy | 2000 MB, 160 s, fits | 2000.00 MB, 160.00 s, fits |
+| File size -5 | Rejected, asks again | Rejected: "The value must be greater than zero." |
 
 ## 5. Cloud and virtual machine plan
 - Local: the working spreadsheet, database and code.
@@ -39,5 +40,6 @@ Spare: D205 (Router, Store).
 | Backup is lost or out of date | Regular backups and a test restore |
 
 ## 6. Problem, solution and improvement
-[Write a problem you really faced and how you solved it]
+Problem: the local server showed a list of my home folder instead of the help desk page, because I started it in the wrong folder.
+Solution: I stopped it with Ctrl + C and started it again inside the helpdesk folder.
 Improvement: add an online report form that saves to the database.
