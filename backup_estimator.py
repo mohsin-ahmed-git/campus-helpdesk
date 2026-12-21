@@ -21,15 +21,19 @@ for number in range(1, count + 1):
 
 storage_gb = ask_positive("Available storage in GB: ")
 speed_mbps = ask_positive("Speed in Mbps: ")
+copies = ask_positive("Number of backup copies: ", whole=True)
 
-needed_mb = total_mb
+needed_mb = total_mb * copies
 storage_mb = storage_gb * 1024
 seconds = needed_mb * 8 / speed_mbps
 
-print(f"\nTotal size: {total_mb:.2f} MB")
+print(f"\nSize of one copy: {total_mb:.2f} MB")
+print(f"Total for {copies} copies: {needed_mb:.2f} MB")
 print(f"Estimated time: {seconds:.2f} seconds")
 
 if needed_mb > storage_mb:
     print("The backup does NOT fit.")
+elif needed_mb > 0.8 * storage_mb:
+    print("The backup fits. Warning: it uses more than 80% of the free space.")
 else:
     print("The backup fits.")
